@@ -11,6 +11,8 @@ public:
   ~Node2D();
 
   Transform2D *transform;
+
+  void update(Scene * scene, Arduboy2 & arduboy, const Sprites & sprites) override;
 };
 
 class Transform2D {

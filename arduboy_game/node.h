@@ -1,8 +1,9 @@
 #pragma once
 
 #include <Arduboy2.h>
-#include <ArduinoSTL.h>
-#include <vector>
+
+#include "array.h"
+
 
 class Scene;
 
@@ -13,15 +14,15 @@ public:
 
   virtual void update(Scene *scene, Arduboy2 & arduboy, const Sprites & sprites);
 
-  std::vector<Node *> get_children();
+  Array<Node *, 10> get_children();
 
   Node * get_parent();
 
-  void append_child(Node * child);
+  bool insert_child(Node * child);
   
-  void remove_child(Node * child);
+  bool remove_child(Node * child);
 
 private:
-  Node * parent = nullptr;
-  std::vector<Node *> children;
+  Array<Node *, 10> children;
+  Node * parent;
 };

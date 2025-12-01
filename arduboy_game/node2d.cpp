@@ -1,4 +1,5 @@
 #include "node2d.h"
+#include "scene.h"
 
 Node2D::Node2D(uint8_t id) : Node(id) {
   transform = new Transform2D(this);
@@ -34,4 +35,10 @@ Transform2D Transform2D::get_global_transform() {
 
 void Transform2D::rotate(float angle_rad) {
   this->rotation += angle_rad;
+}
+
+void Node2D::update(Scene * scene, Arduboy2 & arduboy, const Sprites & sprites) {
+  arduboy.setCursor(transform->position.x, transform->position.y);
+  
+  Node::update(scene, arduboy, sprites); // update children next
 }

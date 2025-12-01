@@ -16,9 +16,9 @@ Sprite2D cursor = Sprite2D(1, BitMaps::cursor, 1, 0);
 void setup() {
   // put your setup code here, to run once:
   arduboy.begin();
-  arduboy.setFrameRate(60);
+  arduboy.setFrameRate(15);
   main_scene.root_node = &root_node;
-  main_scene.root_node->append_child(&cursor);
+  main_scene.root_node->insert_child(&cursor);
 }
 
 void loop() {

@@ -13,4 +13,6 @@ void Sprite2D::update(Scene * scene, Arduboy2 & arduboy, const Sprites & sprites
   if (frame >= frame_count) {
     frame = 0;
   }
+  
+  Node2D::update(scene, arduboy, sprites); // update children next
 }
